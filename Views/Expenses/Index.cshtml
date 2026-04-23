@@ -1,0 +1,34 @@
+﻿@model IEnumerable<SpendWebApplication.Models.Expenses>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="CreateEditExpense">Create New</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Value</th>
+            <th>Description</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Value</td>
+                <td>@item.Description</td>
+                <td>
+                    <a asp-action="CreateEditExpense" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="DeleteExpense" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

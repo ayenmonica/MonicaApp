@@ -1,0 +1,43 @@
+﻿@model IEnumerable<SpendWebApplication.Models.Expenses>
+
+@{
+    ViewData["Title"] = "Expenses";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome To My SpendingList</h1>
+    <a asp-controller="Home" asp-action="Expenses" class="btn btn-primary">Overview</a>
+    <a asp-controller="Home" asp-action="CreateEditExpense" class="btn btn-success">Create new</a>
+</div>
+
+<div class="text-center">
+    <h1 class="display-4">Expenses</h1>
+    <br />
+    <hr />
+    <h3>Total expenses $@Model.Sum(e => e.Value).ToString("0.00")</h3>
+    <br />
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Value</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var expense in Model)
+            {
+                <tr>
+                    <td>@expense.Id</td>
+                    <td>@expense.Value.ToString("0.00")</td>
+                    <td>@expense.Description</td>
+                    <td>
+                        <a asp-action="CreateEditExpense" asp-route-id="@expense.Id" class="btn btn-primary">Edit</a>
+                        <a asp-action="DeleteExpense" asp-route-id="@expense.Id" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
