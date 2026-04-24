@@ -3,10 +3,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SpendWebApplication.Data;
 using SpendWebApplication.Models;
-
 using System.Diagnostics;
 
-namespace SpendWebApplication.Controllers
+namespace SpendSmart.Controllers
 {
     public class HomeController : Controller
     {
@@ -20,7 +19,7 @@ namespace SpendWebApplication.Controllers
         }
 
         public IActionResult Index() => View();
-        [ Authorize]   
+
         public async Task<IActionResult> Expenses()
         {
             var model = await _context.Expenses.ToListAsync();
