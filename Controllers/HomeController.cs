@@ -7,6 +7,7 @@ using System.Diagnostics;
 
 namespace SpendSmart.Controllers
 {
+    
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
@@ -17,7 +18,7 @@ namespace SpendSmart.Controllers
             _logger = logger;
             _context = context;
         }
-
+        
         public IActionResult Index() => View();
 
         public async Task<IActionResult> Expenses()
@@ -25,7 +26,7 @@ namespace SpendSmart.Controllers
             var model = await _context.Expenses.ToListAsync();
             return View(model);
         }
-
+        [Authorize]
         public async Task<IActionResult> CreateEditExpense(int? id)
         {
             if (id == null || id == 0)
@@ -41,6 +42,8 @@ namespace SpendSmart.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+
+        [Authorize]
         public async Task<IActionResult> CreateEditExpense(Expenses model)
         {
             if (!ModelState.IsValid) return View(model);
